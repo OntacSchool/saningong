@@ -1,0 +1,460 @@
+/* =========================================================
+   직업훈련 AI 심사평가시스템 - 공통 스타일 (전자정부표준프레임워크 스타일)
+   웹표준 HTML5/CSS3 / 반응형 / KWCAG 웹접근성 고려
+   ========================================================= */
+
+:root{
+  --gov-blue:#00376b;        /* 전자정부 대표 청색 */
+  --gov-blue-dark:#00264a;
+  --gov-blue-light:#e8f0f8;
+  --accent:#2c7be5;
+  --bg:#f4f6f9;
+  --line:#d7dde5;
+  --text:#222;
+  --muted:#5a6573;     /* KWCAG AA — 본문/작은 글자 대비 강화 */
+  /* 심사 판정 색상 (SFR 공통) — KWCAG AA 대비 보정 */
+  --ok:#0f7a3e;        /* 적합 (4.5:1+ on --ok-bg) */
+  --ok-bg:#e7f6ee;
+  --warn:#e0a800;      /* 확인필요 */
+  --warn-bg:#fdf6e3;
+  --bad:#b3261e;       /* 부적합 (4.5:1+ on --bad-bg) */
+  --bad-bg:#fdeced;
+  --ai:#7a3fe0;        /* AI 생성 라벨 */
+  --ai-bg:#f1eafc;
+  /* 한국산업인력공단 시그니처 컬러 */
+  --pi-teal:#00a0af;
+  --pi-green:#0f8a5a;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:15px;color:var(--text);background:var(--bg);line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+img{max-width:100%}
+
+/* ---------- Typography scale (KWCAG 밀도 타협) ---------- */
+.h1{font-size:22px;font-weight:700;line-height:1.3}
+.h2{font-size:20px;font-weight:700;line-height:1.3}
+.h3{font-size:16px;font-weight:600;line-height:1.4}
+.sm{font-size:13px}
+.xs{font-size:11px}
+
+/* ---------- Global focus visibility (KWCAG AA) ---------- */
+:focus{outline:none} /* outline은 :focus-visible로 통일 제공 */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.btn:focus-visible,.btn-logout:focus-visible,
+.sidebar a:focus-visible,.tabs a:focus-visible,
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible,
+.badge:focus-visible,.ai-tag:focus-visible,
+.fb-btn:focus-visible,.xai-toggle button:focus-visible,
+.opinion-chips .chip:focus-visible,.review-pipeline .rp-step:focus-visible,
+.cert-badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* skip nav (웹접근성) */
+.skip a{position:absolute;left:0;top:-30px;width:1px;height:1px;overflow:hidden}
+.skip a:focus,.skip a:active{position:absolute;left:0;top:0;width:100%;height:auto;padding:8px 12px;background:var(--gov-blue);color:#fff;z-index:999}
+
+/* ---------- Header ---------- */
+.app-header{height:62px;background:var(--gov-blue);color:#fff;display:flex;align-items:center;padding:0 22px;box-shadow:0 1px 4px rgba(0,0,0,.12);position:sticky;top:0;z-index:60}
+.app-header h1{font-size:18px;font-weight:600;margin:0;display:flex;align-items:center;gap:10px}
+.app-header h1 .logo{display:inline-block;width:30px;height:30px;background:#fff;border-radius:6px;color:var(--gov-blue);font-weight:800;text-align:center;line-height:30px;font-size:16px}
+.app-header .user{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+.app-header .user .name{font-weight:600}
+.app-header .btn-logout{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:6px 12px;font-size:12px}
+.app-header .btn-logout:hover{background:rgba(255,255,255,.25)}
+
+/* ---------- Layout ---------- */
+.app-wrap{display:flex;min-height:calc(100vh - 62px)}
+.sidebar{width:248px;background:#fff;border-right:1px solid var(--line);flex:none;padding:14px 0;overflow-y:auto;position:sticky;top:106px;align-self:flex-start;max-height:calc(100vh - 106px)}
+.sidebar .menu-title{padding:10px 18px 6px;font-size:11px;color:var(--muted);letter-spacing:.5px;font-weight:700}
+.sidebar li a{display:flex;align-items:center;gap:10px;padding:11px 18px;font-size:14px;color:var(--text);border-left:3px solid transparent}
+.sidebar li a:hover{background:var(--gov-blue-light);color:var(--gov-blue)}
+.sidebar li a.active{background:var(--gov-blue-light);color:var(--gov-blue);border-left-color:var(--gov-blue);font-weight:600}
+.sidebar li a .ico{width:18px;text-align:center;color:var(--muted)}
+.sidebar li a.active .ico{color:var(--gov-blue)}
+
+.content{flex:1;min-width:0;padding:22px 28px 60px;overflow-x:auto}
+.page-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h2{font-size:20px;margin:0;font-weight:600}
+.page-head .desc{color:var(--muted);font-size:13px}
+.page-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Cards / panels ---------- */
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
+.panel > .p-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.panel > .p-head h3{margin:0;font-size:15px;font-weight:600}
+.panel > .p-body{padding:18px}
+.panel > .p-body.tight{padding:0}
+
+/* ---------- Tables ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl thead th{background:#f7f9fc;font-weight:600;color:var(--gov-blue-dark)}
+.tbl tbody tr:hover{background:#fbfcfe}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.ok{color:var(--ok);font-weight:600}
+.tbl td.bad{color:var(--bad);font-weight:600}
+.tbl td.warn{color:var(--warn);font-weight:600}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:8px 14px;font-size:13px;color:var(--text)}
+.btn:hover{background:#f7f9fc;border-color:#b9c3d0}
+.btn.primary{background:var(--gov-blue);color:#fff;border-color:var(--gov-blue)}
+.btn.primary:hover{background:var(--gov-blue-dark)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.ai{background:var(--ai-bg);border-color:#cdb8f5;color:var(--ai)}
+
+/* ---------- Forms ---------- */
+.fld{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.fld label{width:110px;font-size:13px;color:var(--muted);flex:none}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff}
+.fld input{min-width:220px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,123,229,.35)}
+.search-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid transparent}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:#bfe6cf}
+.badge.warn{background:var(--warn-bg);color:#a07a00;border-color:#f1e3b3}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:#f3c5c6}
+.badge.ai{background:var(--ai-bg);color:var(--ai);border-color:#cdb8f5}
+.badge.neutral{background:#eef1f5;color:var(--muted);border-color:var(--line)}
+
+/* AI 생성 라벨 (SFR-022) */
+.ai-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ai);background:var(--ai-bg);border:1px solid #cdb8f5;border-radius:3px;padding:2px 6px}
+.ai-tag::before{content:"✦";font-size:10px}
+
+/* ---------- AI 신뢰도 게이지 (SFR 공통) ---------- */
+.gauge{position:relative;width:100%;max-width:260px}
+.gauge .bar{height:10px;border-radius:6px;background:var(--gov-blue-light);overflow:hidden}
+.gauge .bar > i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2c7be5,#1f9d55)}
+.gauge .bar > i.low{background:linear-gradient(90deg,#e0a800,#d6363a)}
+.gauge .score{display:flex;justify-content:space-between;font-size:12px;margin-top:4px;color:var(--muted)}
+.gauge .score b{color:var(--gov-blue);font-size:14px}
+
+/* ---------- 판정 카드 (적합/부적합/확인필요) ---------- */
+.verdict{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:8px;border:1px solid var(--line)}
+.verdict.ok{background:var(--ok-bg);border-color:#bfe6cf}
+.verdict.warn{background:var(--warn-bg);border-color:#f1e3b3}
+.verdict.bad{background:var(--bad-bg);border-color:#f3c5c6}
+.verdict .v-label{font-size:15px;font-weight:700}
+.verdict.ok .v-label{color:var(--ok)}
+.verdict.warn .v-label{color:#a07a00}
+.verdict.bad .v-label{color:var(--bad)}
+
+/* ---------- 하이라이트 (주의=노랑/부적합=빨강) ---------- */
+.hl-warn{background:var(--warn-bg);outline:2px solid #f1e3b3;padding:1px 4px;border-radius:3px}
+.hl-bad{background:var(--bad-bg);outline:2px solid #f3c5c6;padding:1px 4px;border-radius:3px}
+
+/* ---------- Grid ---------- */
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:1fr 1fr}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.grid.cols-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}}
+
+/* stat cards */
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .value{font-size:26px;font-weight:700;margin-top:4px;color:var(--gov-blue-dark)}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.stat.ok .value{color:var(--ok)}
+.stat.warn .value{color:#a07a00}
+.stat.bad .value{color:var(--bad)}
+
+/* ---------- Breadcrumb (시맨틱 <nav><ol><li> 지원 + 기존 span 구조 유지) ---------- */
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.breadcrumb ol,.breadcrumb ul{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0;gap:0}
+.breadcrumb li{display:inline-flex;align-items:center}
+.breadcrumb li+li::before,.breadcrumb span+span::before{content:"›";margin:0 6px;color:var(--line)}
+.breadcrumb [aria-current="page"]{color:var(--text);font-weight:600}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tabs a{padding:10px 18px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px}
+.tabs a.active{color:var(--gov-blue);font-weight:600;border-bottom-color:var(--gov-blue)}
+
+/* ---------- Chatbot (SFR-002) ---------- */
+.chat-window{display:flex;flex-direction:column;height:560px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;background:#fbfcfe;border:1px solid var(--line);border-radius:8px 8px 0 0}
+.msg{margin-bottom:14px;max-width:82%}
+.msg.user{margin-left:auto;text-align:right}
+.bubble{display:inline-block;padding:10px 14px;border-radius:12px;font-size:13px;text-align:left;white-space:pre-wrap}
+.msg.user .bubble{background:var(--gov-blue);color:#fff;border-bottom-right-radius:3px}
+.msg.bot .bubble{background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
+.msg.bot .bubble .src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.msg.bot .bubble .src b{color:var(--gov-blue)}
+.chat-input{display:flex;gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:20px;padding:9px 16px;font-size:13px}
+
+/* ---------- AI 고지 배너 (SFR-021) ---------- */
+.ai-notice{display:flex;gap:10px;align-items:center;background:var(--ai-bg);border:1px solid #cdb8f5;border-radius:6px;padding:9px 14px;font-size:12px;color:var(--ai);margin-bottom:16px}
+.ai-notice b{font-weight:700}
+
+/* ---------- XAI 설명 박스 (SFR-023) ---------- */
+.xai{border:1px solid var(--line);border-left:4px solid var(--ai);border-radius:6px;padding:14px 16px;background:#fbfaff}
+.xai .x-title{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.xai .x-title .ai-tag{margin-left:auto}
+.xai .factors{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
+.xai .factors .f{font-size:12px}
+.xai .factors .f b{display:block;font-size:16px;color:var(--gov-blue)}
+.xai .src-list{font-size:12px;color:var(--muted)}
+.xai .src-list li{padding:3px 0}
+.xai .src-list li::before{content:"📎 ";filter:grayscale(1)}
+
+/* ---------- Progress / progress steps ---------- */
+.steps{display:flex;gap:0;margin-bottom:18px;flex-wrap:wrap}
+.steps .step{flex:1;min-width:120px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-right:0;font-size:12px;position:relative}
+.steps .step:last-child{border-right:1px solid var(--line)}
+.steps .step.done{background:var(--ok-bg);border-color:#bfe6cf}
+.steps .step.active{background:var(--gov-blue-light);border-color:var(--gov-blue);font-weight:600}
+.steps .step .n{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--line);color:#fff;text-align:center;line-height:18px;font-size:11px;margin-right:6px}
+.steps .step.done .n,.steps .step.active .n{background:var(--gov-blue)}
+
+/* utility */
+.mt0{margin-top:0}.mb0{margin-bottom:0}.mt8{margin-top:8px}.mb8{margin-bottom:8px}
+.txt-muted{color:var(--muted)}.txt-right{text-align:right}.nowrap{white-space:nowrap}
+.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flex.between{justify-content:space-between}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.tag-list{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#eef1f5;border:1px solid var(--line);border-radius:3px;padding:2px 8px;font-size:12px;color:var(--muted)}
+.kw{background:var(--gov-blue-light);border:1px solid #c3d6ea;color:var(--gov-blue);border-radius:3px;padding:2px 8px;font-size:12px}
+
+/* responsive sidebar */
+.menu-toggle{display:none}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:62px;bottom:0;z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)}
+  .sidebar.open{transform:none}
+  .menu-toggle{display:inline-flex}
+  .content{padding:16px}
+}
+
+/* =========================================================
+   ★ 신규 공통 컴포넌트 (Round 1 Foundation — 다른 트랙이 사용)
+   클래스명 변경 금지. 필요시 스타일만 보완.
+   ========================================================= */
+
+/* ---------- 산인공 CI 브랜드 엘리먼트 ---------- */
+.pi-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.pi-brand .pi-emblem{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--pi-teal),var(--pi-green));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.5px;box-shadow:0 1px 3px rgba(0,0,0,.15);flex:none}
+.pi-brand .pi-wordmark{display:flex;flex-direction:column;line-height:1.15}
+.pi-brand .pi-wordmark .wm-org{font-size:13px;font-weight:700}
+.pi-brand .pi-wordmark .wm-sys{font-size:11px;color:var(--muted);font-weight:500}
+.app-header .pi-brand .pi-wordmark .wm-sys{color:rgba(255,255,255,.8)}
+
+/* ---------- 통일 심볼 아이콘 (.icon::before 기반, currentColor, 16px) ---------- */
+.icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-size:14px;line-height:1;color:currentColor;flex:none;font-style:normal;speak:none;-webkit-font-smoothing:antialiased}
+.icon::before{display:inline-block}
+.icon-search::before{content:"◕"}
+.icon-chat::before{content:"❝"}
+.icon-graph::before{content:"◇"}
+.icon-gear::before{content:"✿"}
+.icon-link::before{content:"⊕"}
+.icon-log::before{content:"≡"}
+.icon-doc::before{content:"▤"}
+.icon-shield::before{content:"◈"}
+.icon-robot::before{content:"◉"}
+.icon-check::before{content:"✓"}
+.icon-warn::before{content:"▲"}
+.icon-bad::before{content:"✕"}
+.icon-next::before{content:"▶"}
+.icon-prev::before{content:"◀"}
+.sidebar .icon{color:var(--muted)}
+.sidebar li a.active .icon{color:var(--gov-blue)}
+
+/* ---------- 모델 메타데이터 바 ---------- */
+.model-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0;background:var(--ai-bg);border:1px solid #d8c9f7;border-radius:6px;padding:6px 12px;font-size:12px;font-family:Consolas,"D2Coding","Malgun Gothic",monospace;color:var(--text)}
+.model-meta .mm-item{display:inline-flex;align-items:center;gap:4px;padding:2px 0}
+.model-meta .mm-item+.mm-item::before{content:"·";margin:0 8px;color:#b9a8e8;font-weight:700}
+.model-meta .mm-item .mm-label{color:var(--muted);font-weight:500}
+.model-meta .mm-item .mm-value{font-weight:700;color:var(--gov-blue-dark)}
+
+/* ---------- AI 피드백 바 (👍/👎/환각의심) ---------- */
+.feedback-bar{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.feedback-bar .fb-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:5px 10px;font-size:12px;color:var(--text)}
+.feedback-bar .fb-btn:hover{background:#f7f9fc;border-color:#b9c3d0}
+.feedback-bar .fb-btn.fb-help{color:var(--ok)}
+.feedback-bar .fb-btn.fb-err{color:var(--bad)}
+.feedback-bar .fb-btn.fb-hallu{color:#a07a00}
+.feedback-bar .fb-btn.fb-on{background:var(--gov-blue-light);border-color:var(--gov-blue);font-weight:600}
+
+/* ---------- XAI 상세수준 토글 (요약/상세/전문가) ---------- */
+.xai-toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.xai-toggle button{border:0;background:transparent;padding:6px 14px;font-size:12px;color:var(--muted);border-right:1px solid var(--line)}
+.xai-toggle button:last-child{border-right:0}
+.xai-toggle button:hover{background:#f7f9fc}
+.xai-toggle button.active{background:var(--ai);color:#fff;font-weight:600}
+
+/* ---------- 응답 지연 토스트 (3초+) ---------- */
+.latency-toast{position:fixed;bottom:20px;right:20px;z-index:900;background:var(--warn-bg);border:1px solid #f1e3b3;color:#7a5800;padding:12px 16px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;align-items:center;gap:8px;max-width:320px;animation:lt-slide .25s ease-out}
+.latency-toast .lt-close{margin-left:auto;background:transparent;border:0;color:#7a5800;font-size:16px;cursor:pointer}
+@keyframes lt-slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- 응답 시간초과 모달 (10초+) ---------- */
+.timeout-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;animation:tm-fade .2s}
+.timeout-modal .tm-card{background:#fff;border-radius:10px;max-width:420px;width:90%;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,.25);border-top:4px solid var(--bad)}
+.timeout-modal .tm-card h3{margin:0 0 8px;font-size:17px;color:var(--bad)}
+.timeout-modal .tm-card p{margin:0 0 18px;font-size:13px;color:#444;line-height:1.6}
+.timeout-modal .tm-card .tm-actions{display:flex;gap:8px;justify-content:flex-end}
+@keyframes tm-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- AI 신뢰성 인증 배지 ---------- */
+.cert-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ok-bg);border:1px solid #bfe6cf;border-radius:6px;padding:6px 12px}
+.cert-badge .cb-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;font-weight:700;flex:none}
+.cert-badge .cb-text{display:flex;flex-direction:column;line-height:1.2}
+.cert-badge .cb-title{font-size:12px;font-weight:700;color:var(--ok)}
+.cert-badge .cb-sub{font-size:10px;color:var(--muted)}
+
+/* ---------- 토큰 사용량 게이지 ---------- */
+.token-gauge{width:100%;max-width:300px}
+.token-gauge .tg-bar{height:8px;border-radius:5px;background:var(--gov-blue-light);overflow:hidden}
+.token-gauge .tg-bar > i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2c7be5,#e0a800);transition:width .3s}
+.token-gauge .tg-bar > i.tg-high{background:linear-gradient(90deg,#e0a800,var(--bad))}
+.token-gauge .tg-label{display:flex;justify-content:space-between;font-size:11px;margin-top:3px;color:var(--muted)}
+.token-gauge .tg-label b{color:var(--gov-blue-dark)}
+
+/* ---------- 사례 비교 스플릿 뷰 (4열 카드) ---------- */
+.case-split{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.case-split{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.case-split{grid-template-columns:1fr}}
+.case-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;transition:box-shadow .15s,transform .15s}
+.case-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+.case-card.current{border-color:var(--gov-blue);box-shadow:0 0 0 2px var(--gov-blue-light)}
+.case-card .cc-head{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--gov-blue-dark)}
+.case-card .cc-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.case-card .cc-stat{font-size:12px;color:var(--muted);margin:3px 0}
+.case-card .cc-stat b{color:var(--text)}
+.case-card .cc-diff{background:var(--warn-bg);border:1px solid #f1e3b3;border-radius:4px;padding:6px 8px;font-size:11px;color:#7a5800;margin-top:8px}
+
+/* ---------- 심사 의견 스마트 입력패드 ---------- */
+.opinion-pad .opinion-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.opinion-pad .opinion-chips .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 12px;font-size:12px;color:var(--text);cursor:pointer}
+.opinion-pad .opinion-chips .chip:hover{background:var(--gov-blue-light);border-color:var(--gov-blue);color:var(--gov-blue)}
+.opinion-pad textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13px;font-family:inherit;min-height:90px;resize:vertical}
+.opinion-pad textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,123,229,.35)}
+
+/* ---------- 심사 진행 파이프라인 (11단계 스티키 바) ---------- */
+.review-pipeline{position:sticky;top:62px;z-index:40;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 16px;display:flex;align-items:center;gap:0}
+.review-pipeline .rp-step{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;font-size:12px;color:var(--muted);border:0;background:transparent;cursor:pointer;border-radius:4px}
+.review-pipeline .rp-step .rp-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--line);color:#fff;font-size:11px;font-weight:700;flex:none}
+.review-pipeline .rp-step.pending{color:var(--muted)}
+.review-pipeline .rp-step.done{color:var(--ok)}
+.review-pipeline .rp-step.done .rp-num{background:var(--ok)}
+.review-pipeline .rp-step.active{color:var(--gov-blue);font-weight:700;background:var(--gov-blue-light)}
+.review-pipeline .rp-step.active .rp-num{background:var(--gov-blue)}
+.review-pipeline .rp-step+.rp-step::before{content:"›";color:var(--line);margin-right:0;padding-right:0}
+
+/* ---------- 신뢰도 히트맵 셀 (테이블 내 mini-gauge) ---------- */
+.heat-cell{display:flex;flex-direction:column;gap:3px;min-width:64px}
+.heat-cell .hc-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.heat-cell .hc-bar > i{display:block;height:100%;border-radius:3px}
+.heat-cell .hc-bar > i.ok{background:var(--ok)}
+.heat-cell .hc-bar > i.warn{background:var(--warn)}
+.heat-cell .hc-bar > i.bad{background:var(--bad)}
+.heat-cell .hc-score{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.heat-cell .hc-score.ok{color:var(--ok)}
+.heat-cell .hc-score.warn{color:#a07a00}
+.heat-cell .hc-score.bad{color:var(--bad)}
+
+/* ---------- 리스크 히트맵 (기관 rows × 영역 cols) ---------- */
+.risk-heatmap{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.risk-heatmap table{width:100%;border-collapse:collapse;font-size:12px}
+.risk-heatmap th,.risk-heatmap td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.risk-heatmap thead th{background:#f7f9fc;color:var(--gov-blue-dark);font-weight:600}
+.risk-heatmap .rh-org{text-align:left;font-weight:600;background:#fbfcfe}
+.risk-heatmap .rh-cell{font-weight:700;font-variant-numeric:tabular-nums;cursor:default}
+.risk-heatmap .rh-cell.lvl-low{background:var(--ok-bg);color:var(--ok)}
+.risk-heatmap .rh-cell.lvl-mid{background:var(--warn-bg);color:#7a5800}
+.risk-heatmap .rh-cell.lvl-high{background:var(--bad-bg);color:var(--bad)}
+.risk-heatmap .rh-legend{display:flex;gap:14px;padding:8px 12px;font-size:11px;color:var(--muted);background:#fbfcfe;border-top:1px solid var(--line)}
+.risk-heatmap .rh-legend .lg{display:inline-flex;align-items:center;gap:5px}
+.risk-heatmap .rh-legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.risk-heatmap .rh-legend .sw.low{background:var(--ok-bg);border:1px solid #bfe6cf}
+.risk-heatmap .rh-legend .sw.mid{background:var(--warn-bg);border:1px solid #f1e3b3}
+.risk-heatmap .rh-legend .sw.high{background:var(--bad-bg);border:1px solid #f3c5c6}
+
+/* ---------- 개인정보 조회 사유 입력 모달 ---------- */
+.reason-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.reason-modal .rm-card{background:#fff;border-radius:10px;max-width:440px;width:90%;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25);border-top:4px solid var(--gov-blue)}
+.reason-modal .rm-card h3{margin:0 0 6px;font-size:16px;color:var(--gov-blue-dark)}
+.reason-modal .rm-card .rm-desc{font-size:12px;color:var(--muted);margin:0 0 16px}
+.reason-modal .rm-card label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+.reason-modal .rm-card select,.reason-modal .rm-card textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;margin-bottom:12px}
+.reason-modal .rm-card textarea{min-height:70px;resize:vertical}
+.reason-modal .rm-card .rm-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* ---------- AI 생성 라벨 (기존 .ai-tag 보강 — 아이콘 통일) ---------- */
+.ai-tag::before{content:"✦";font-size:10px}
+
+/* ---------- 데모 토스트 (글로벌 인터랙션 피드백) ---------- */
+#demoToastStack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:950;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;pointer-events:none}
+.demo-toast{background:var(--gov-blue);color:#fff;padding:10px 18px;border-radius:24px;font-size:13px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.22);max-width:80vw;animation:dt-in .2s ease-out;pointer-events:auto}
+.demo-toast.dt-ok{background:var(--ok)}
+.demo-toast.dt-warn{background:#b37400}
+.demo-toast.dt-info{background:var(--gov-blue)}
+@keyframes dt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* =========================================================
+   페이지 전용 레이아웃 (구 <style scoped> 이관 — 크로스브라우징)
+   ========================================================= */
+
+/* 아키텍처 다이어그램 (architecture.jsp) */
+.arch{position:relative;padding:8px 0}
+.arch-layer{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:26px;position:relative;background:#fff}
+.arch-layer .al-tag{position:absolute;top:-11px;left:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 12px;font-size:11px;font-weight:700;color:var(--gov-blue-dark)}
+.arch-layer.net-internal{background:#f7fbff;border-color:#bcd6f0}
+.arch-layer.net-internal .al-tag{color:var(--gov-blue);border-color:#bcd6f0;background:#f7fbff}
+.arch-layer.net-closed{background:var(--ai-bg);border-color:#d8c9f7}
+.arch-layer.net-closed .al-tag{color:var(--ai);border-color:#d8c9f7;background:var(--ai-bg)}
+.arch-layer.net-dedicated{background:var(--warn-bg);border-color:#f1e3b3}
+.arch-layer.net-dedicated .al-tag{color:#7a5800;border-color:#f1e3b3;background:var(--warn-bg)}
+.arch-layer.net-security{background:var(--ok-bg);border-color:#bfe6cf}
+.arch-layer.net-security .al-tag{color:var(--ok);border-color:#bfe6cf;background:var(--ok-bg)}
+.arch-nodes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.arch-node{flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:center;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.arch-node .an-title{font-size:13px;font-weight:700;color:var(--gov-blue-dark);margin-bottom:3px}
+.arch-node .an-sub{font-size:11px;color:var(--muted);line-height:1.4}
+.arch-node.ai-node{border-color:#d8c9f7;background:#fbfaff}
+.arch-flow{display:flex;justify-content:center;align-items:center;color:var(--accent);font-size:22px;font-weight:700;margin:-14px 0 8px;line-height:1}
+.arch-flow .af-label{font-size:10px;color:var(--muted);font-weight:500;margin-left:6px}
+.net-closed .arch-node{border-color:#d8c9f7}
+.net-dedicated .arch-node{border-color:#f1e3b3}
+.net-security .arch-node{border-color:#bfe6cf}
+.arch-sideband{position:absolute;right:14px;top:-11px;display:flex;gap:6px}
+.arch-sideband .sb{font-size:10px;border-radius:10px;padding:2px 8px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+
+/* WBS 진척도 바 (pm-dashboard.jsp) */
+.wbs-bar{display:flex;gap:0;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.wbs-bar .wb-phase{flex:1;min-width:0;padding:12px 10px;border-right:1px solid var(--line);text-align:center;position:relative;background:#fff}
+.wbs-bar .wb-phase:last-child{border-right:0}
+.wbs-bar .wb-phase .wb-name{font-size:12px;font-weight:600;color:var(--gov-blue-dark);margin-bottom:4px}
+.wbs-bar .wb-phase .wb-fill{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0}
+.wbs-bar .wb-phase .wb-fill > i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+.wbs-bar .wb-phase .wb-pct{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.wbs-bar .wb-phase.wb-done{background:var(--ok-bg)}
+.wbs-bar .wb-phase.wb-done .wb-pct{color:var(--ok)}
+.wbs-bar .wb-phase.wb-active{background:var(--gov-blue-light)}
+.wbs-bar .wb-phase.wb-active .wb-pct{color:var(--gov-blue)}
+.wbs-bar .wb-phase.wb-active .wb-fill > i{background:var(--gov-blue)}
+.wbs-bar .wb-phase.wb-pending .wb-pct{color:var(--muted)}
+.wbs-bar .wb-phase .wb-days{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* 데이터 적재 파이프라인 (admin-data-link.jsp) */
+.flow-pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.flow-pipe .fp-stage{flex:1;min-width:130px;border:1px solid var(--line);border-radius:8px;padding:14px 12px;text-align:center;background:#fff;position:relative}
+.flow-pipe .fp-stage .fp-title{font-weight:700;font-size:13px;color:var(--gov-blue-dark);margin-bottom:4px}
+.flow-pipe .fp-stage .fp-count{font-size:18px;font-weight:700;color:var(--gov-blue);font-variant-numeric:tabular-nums}
+.flow-pipe .fp-stage .fp-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.flow-pipe .fp-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px;font-weight:700;padding:0 6px}
+.flow-pipe .fp-stage.fp-raw{background:#f7f9fc}
+.flow-pipe .fp-stage.fp-ai{background:var(--ai-bg);border-color:#d8c9f7}
+.flow-pipe .fp-branch{display:flex;gap:8px;margin-top:10px}
+.flow-pipe .fp-branch .fp-stage{flex:1}
